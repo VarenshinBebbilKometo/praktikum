@@ -5,6 +5,7 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\BukuController;
 
 
 // Halaman utama
@@ -141,3 +142,13 @@ Route::fallback(function () {
     return response('Halaman tidak ditemukan (kustom).', 404);
 });
 
+
+// UTS
+Route::get('/buku', [BukuController::class, 'index'])
+    ->name('buku.index');
+
+Route::get('/buku/create', [BukuController::class, 'create'])
+    ->name('buku.create');
+
+Route::post('/buku', [BukuController::class, 'store'])
+    ->name('buku.store');
