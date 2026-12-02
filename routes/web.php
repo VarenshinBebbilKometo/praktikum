@@ -152,3 +152,12 @@ Route::get('/buku/create', [BukuController::class, 'create'])
 
 Route::post('/buku', [BukuController::class, 'store'])
     ->name('buku.store');
+
+//Praktik 12/1/2026
+Route::get('/jurusan/{jurusan}/edit',
+    [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}',
+    [JurusanController::class, 'update'])
+    ->name('jurusan.update');
